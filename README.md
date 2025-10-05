@@ -1,2 +1,2 @@
 # Problema_Caminhoes
- 3 exercicios de grafos
+python3 caminhoes.py < (nome do arquivo de texto)
