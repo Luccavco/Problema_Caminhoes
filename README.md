@@ -1,108 +1,108 @@
-# Solucionador do Problema "Caminhão" (Grafos)
+# Solucionador e Visualizador para o Problema "Caminhão"
 
-[cite_start]Este projeto contém uma solução de alta performance em C++ para o problema "Caminhão", proposto nos exercícios de "Grafos e Redes Sociais" da PUC-Campinas[cite: 151, 155].
+Este projeto contém as soluções para o problema "Caminhão", proposto nos exercícios de "Grafos e Redes Sociais" da PUC-Campinas. Ele é dividido em duas partes principais:
 
-[cite_start]O objetivo do programa é, dado um mapa de ilhas conectadas por pontes com diferentes capacidades de peso, encontrar a capacidade máxima que um caminhão pode transportar entre duas ilhas específicas[cite: 186, 187]. A solução é otimizada para lidar com um grande número de consultas em um mesmo mapa.
+1.  **Solução de Alta Performance (C++):** Um programa em C++ que resolve o problema principal de forma extremamente eficiente, ideal para entradas de dados muito grandes.
+2.  **Script de Visualização (Python):** Um script em Python que gera uma imagem do grafo, destacando as "pontes de interesse" (a Árvore Geradora Máxima), para cumprir os requisitos de plotagem e justificativa do trabalho.
 
-## Algoritmo Utilizado
+---
 
-A solução é baseada na construção de uma **Árvore Geradora Máxima (Maximum Spanning Tree - MST)**, que garante a rota de maior capacidade entre quaisquer dois pontos.
+## Parte 1: Solução de Alta Performance (C++)
 
-1.  **Pré-processamento:**
-    * As pontes (arestas) do grafo são lidas e ordenadas por sua capacidade de peso, da maior para a menor.
-    * Uma MST é construída usando o **algoritmo de Kruskal**, auxiliado pela estrutura de dados **Union-Find** para detectar ciclos de forma eficiente. Isso cria um "esqueleto" do grafo original contendo apenas as rotas de maior capacidade.
-2.  **Consultas:**
-    * Para cada par de ilhas (origem e destino), uma **Busca em Largura (BFS)** é executada *apenas na MST*.
-    * A busca encontra o caminho único entre os dois pontos na árvore e determina o "gargalo" (a ponte de menor capacidade nesse caminho), que é a resposta final.
+Este programa encontra a capacidade máxima que um caminhão pode transportar entre duas ilhas, otimizado para lidar com um grande número de consultas.
 
-Este método é significativamente mais rápido do que executar um algoritmo de busca para cada consulta no grafo completo.
+### Algoritmo Utilizado
 
-## Requisitos
+A solução é baseada na construção de uma **Árvore Geradora Máxima (Maximum Spanning Tree - MST)**.
 
-Para compilar e executar este projeto, você precisará de:
-* Um compilador C++ que suporte a versão C++17 ou superior. O mais comum é o **g++**.
+1.  **Pré-processamento:** As pontes são ordenadas por capacidade, e uma MST é construída usando o algoritmo de Kruskal com a estrutura de dados Union-Find.
+2.  **Consultas:** Para cada consulta, uma **Busca em Largura (BFS)** é executada na MST para encontrar o "gargalo" do caminho de forma rápida e segura (evitando estouro de pilha).
 
-#### Verificando o compilador
-Você pode verificar se tem o g++ instalado abrindo o terminal e digitando:
-```bash
-g++ --version
-```
+### Requisitos (C++)
 
-#### Instalando o compilador
-* **Em Linux (Ubuntu/Debian):**
+* Um compilador C++, como o **g++**. (Veja as seções de instalação no README anterior se necessário).
+
+### Como Usar (C++)
+
+1.  **Compile o Programa:** Abra o terminal na pasta do projeto e execute:
     ```bash
-    sudo apt update
-    sudo apt install build-essential
+    g++ -std=c++17 -O2 -o caminhao caminhao.cpp
     ```
-* **Em macOS:**
-    Instale as Ferramentas de Linha de Comando do Xcode:
+2.  **Prepare o Arquivo de Entrada:** Crie um arquivo de texto (ex: `entrada.txt`) com os dados do problema.
+
+3.  **Execute o Programa:** Use o terminal para rodar o programa, redirecionando o arquivo de entrada para ele:
     ```bash
-    xcode-select --install
+    ./caminhao < entrada.txt
     ```
-* **Em Windows:**
-    A maneira mais fácil é instalar o **MinGW-w64** (através do MSYS2) ou usar o **WSL (Subsistema do Windows para Linux)** para ter um ambiente Linux completo.
+    Para salvar a saída em um arquivo:
+    ```bash
+    ./caminhao < entrada.txt > saida_cpp.txt
+    ```
 
-## Como Usar
+---
 
-Siga os passos abaixo para compilar e executar o programa.
+## Parte 2: Script de Visualização (Python)
 
-### 1. Salve o Código
-Salve o código-fonte C++ em um arquivo chamado `caminhao.cpp`.
+Este script cumpre os requisitos de gerar um grafo visual e evidenciar as "pontes de interesse", que são as pontes que compõem a Árvore Geradora Máxima (MST).
 
-### 2. Compile o Programa
-Abra o terminal na pasta onde você salvou o arquivo e execute o seguinte comando para compilar o código com otimizações de velocidade:
+### Requisitos (Python)
 
+* Python 3.
+* Bibliotecas: `matplotlib`, `networkx`.
+
+### Como Usar (Python)
+
+A maneira correta de gerenciar as dependências de um projeto Python é usando um **ambiente virtual**. Siga os passos abaixo.
+
+**1. Crie o Ambiente Virtual**
+
+Na pasta do seu projeto, execute o seguinte comando no terminal. Isso criará uma pasta `venv` com uma instalação isolada do Python.
 ```bash
-g++ -std=c++17 -O2 -o caminhao caminhao.cpp
-```
-* `g++`: Chama o compilador.
-* `-std=c++17`: Especifica a versão do C++.
-* `-O2`: Ativa otimizações de performance.
-* `-o caminhao`: Define o nome do arquivo executável de saída como `caminhao`.
-
-### 3. Prepare o Arquivo de Entrada
-Crie um arquivo de texto (ex: `entrada.txt`) com os dados do problema, seguindo o formato especificado.
-
-### 4. Execute o Programa
-Use o terminal para executar o programa compilado, redirecionando o conteúdo do seu arquivo de entrada para ele.
-
-```bash
-./caminhao < entrada.txt
-```
-A saída será impressa diretamente no terminal. Se quiser salvar a saída em um arquivo de texto (ex: `saida.txt`), use:
-```bash
-./caminhao < entrada.txt > saida.txt
+python -m venv venv
 ```
 
-## Formato da Entrada
+**2. Ative o Ambiente Virtual**
 
-O arquivo de entrada deve seguir a seguinte estrutura:
+Você precisa ativar o ambiente para poder usá-lo. O comando muda dependendo do seu sistema:
 
-1.  A primeira linha contém três números inteiros: `I` (número de ilhas), `P` (número de pontes) e `S` (número de consultas).
-2.  As próximas `P` linhas contêm a descrição de cada ponte, com três números: `U` (ilha de origem), `V` (ilha de destino) e `W` (capacidade de peso da ponte).
-3.  As últimas `S` linhas contêm as consultas, cada uma com dois números: `X` (ilha de origem da consulta) e `Y` (ilha de destino da consulta).
+* **No Linux ou macOS (shell Bash/Zsh):**
+    ```bash
+    source venv/bin/activate
+    ```
+* **No Linux (shell Fish):**
+    ```bash
+    source venv/bin/activate.fish
+    ```
+* **No Windows (CMD):**
+    ```powershell
+    .\venv\Scripts\activate
+    ```
+* **No Windows (PowerShell):**
+    ```powershell
+    venv\Scripts\Activate.ps1
+    ```
+Após ativar, você verá `(venv)` no início do seu prompt do terminal.
 
-### Exemplo de Uso
+**3. Instale as Bibliotecas**
 
-1.  Crie um arquivo chamado `exemplo_entrada.txt` com o conteúdo:
-    ```
-    4 5 4
-    1 2 9
-    1 3 0
-    2 3 8
-    2 4 7
-    3 4 4
-    1 4
-    2 1
-    3 1
-    4 3
-    ```
-2.  Compile o programa (se ainda não o fez): `g++ -std=c++17 -O2 -o caminhao caminhao.cpp`
-3.  Execute com o arquivo de exemplo: `./caminhao < exemplo_entrada.txt`
-4.  A saída esperada no terminal será:
-    ```
-    7
-    9
-    8
-    7
-    ```
+Com o ambiente ativo, instale o `networkx` e o `matplotlib`:
+```bash
+pip install matplotlib networkx
+```
+
+**4. Execute o Script de Visualização**
+
+Agora, você pode rodar o `visualizador.py`, redirecionando o mesmo arquivo de entrada que você usou para o programa C++.
+
+```bash
+python visualizador.py < entrada.txt
+```
+
+O script irá gerar um arquivo de imagem chamado `grafo_visualizado.png` na mesma pasta. Neste gráfico, as pontes normais estarão em cinza, e as **pontes de interesse (a MST) estarão destacadas em vermelho**.
+
+**5. Desative o Ambiente**
+
+Quando terminar, você pode sair do ambiente virtual com o comando:
+```bash
+deactivate
+```
