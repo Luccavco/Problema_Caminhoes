@@ -1,8 +1,8 @@
 # Solucionador do Problema "Caminhão" (Grafos)
 
-[cite_start]Este projeto contém uma solução de alta performance em C++ para o problema "Caminhão", proposto nos exercícios de "Grafos e Redes Sociais" da PUC-Campinas[cite: 151, 155].
+Este projeto contém uma solução de alta performance em C++ para o problema "Caminhão", proposto nos exercícios de "Grafos e Redes Sociais" da PUC-Campinas[cite: 151, 155].
 
-[cite_start]O objetivo do programa é, dado um mapa de ilhas conectadas por pontes com diferentes capacidades de peso, encontrar a capacidade máxima que um caminhão pode transportar entre duas ilhas específicas[cite: 186, 187]. A solução é otimizada para lidar com um grande número de consultas em um mesmo mapa.
+O objetivo do programa é, dado um mapa de ilhas conectadas por pontes com diferentes capacidades de peso, encontrar a capacidade máxima que um caminhão pode transportar entre duas ilhas específicas[cite: 186, 187]. A solução é otimizada para lidar com um grande número de consultas em um mesmo mapa.
 
 ## Algoritmo Utilizado
 
