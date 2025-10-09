@@ -3,8 +3,9 @@
 #include <algorithm>
 #include <numeric>
 #include <queue>
+#include <chrono>
 
-// As estruturas Aresta e UnionFind continuam as mesmas
+// As estruturas Aresta e UnionFind e a função bfs_gargalo continuam as mesmas
 struct Aresta { int u, v, peso; };
 struct UnionFind {
     std::vector<int> parent;
@@ -40,36 +41,21 @@ int main() {
     std::ios_base::sync_with_stdio(false);
     std::cin.tie(NULL);
 
+    auto start_time = std::chrono::high_resolution_clock::now();
+
     int num_ilhas, num_pontes, num_consultas;
-    if (!(std::cin >> num_ilhas >> num_pontes >> num_consultas)) {
-        std::cerr << "Erro: Falha ao ler a primeira linha (I, P, S).\n";
-        return 1;
-    }
-    // --- DEBUG PRINT ---
-    std::cerr << "INFO: Lendo " << num_ilhas << " ilhas, " << num_pontes << " pontes, " << num_consultas << " consultas.\n";
+    std::cin >> num_ilhas >> num_pontes >> num_consultas;
 
     std::vector<Aresta> arestas(num_pontes);
     for (int i = 0; i < num_pontes; ++i) {
-        // --- DEBUG PRINT ---
-        if (i > 0 && i % 5000 == 0) {
-            std::cerr << "INFO: Lendo ponte #" << i << "...\n";
-        }
-        if (!(std::cin >> arestas[i].u >> arestas[i].v >> arestas[i].peso)) {
-            std::cerr << "ERRO: Falha ao ler a linha da ponte #" << i + 1 << ". Verifique o arquivo de entrada.\n";
-            return 1;
-        }
-        // --- CHECAGEM DE VALIDADE ---
-        if (arestas[i].u > num_ilhas || arestas[i].v > num_ilhas || arestas[i].u < 1 || arestas[i].v < 1) {
-            std::cerr << "ERRO: Nó inválido na linha da ponte #" << i + 1 << ". Nó U=" << arestas[i].u << ", Nó V=" << arestas[i].v << "\n";
-            return 1;
-        }
-        arestas[i].u--;
+        std::cin >> arestas[i].u >> arestas[i].v >> arestas[i].peso;
+        arestas[i].u--; // Ajusta para contagem a partir de 0
         arestas[i].v--;
     }
-    std::cerr << "INFO: Leitura de todas as pontes concluída.\n";
 
-    std::sort(arestas.begin(), arestas.end(), [](const Aresta& a, const Aresta& b) { return a.peso > b.peso; });
-    std::cerr << "INFO: Ordenação concluída.\n";
+    std::sort(arestas.begin(), arestas.end(), [](const Aresta& a, const Aresta& b) {
+        return a.peso > b.peso;
+    });
     
     UnionFind uf(num_ilhas);
     std::vector<std::vector<std::pair<int, int>>> mst(num_ilhas);
@@ -80,25 +66,41 @@ int main() {
             mst[aresta.v].push_back({aresta.u, aresta.peso});
         }
     }
-    std::cerr << "INFO: Construção da MST concluída.\n";
 
+    // Processa as S consultas e imprime os resultados principais (saída padrão)
     for (int i = 0; i < num_consultas; ++i) {
-        // --- DEBUG PRINT ---
-        if (i > 0 && i % 100 == 0) {
-            std::cerr << "INFO: Processando consulta #" << i << "...\n";
-        }
         int origem, destino;
-        if (!(std::cin >> origem >> destino)) {
-             std::cerr << "ERRO: Falha ao ler a linha da consulta #" << i + 1 << ". Verifique o arquivo de entrada.\n";
-            return 1;
-        }
-        origem--;
+        std::cin >> origem >> destino;
+        origem--; // Ajusta para contagem a partir de 0
         destino--;
         
         int resultado = bfs_gargalo(origem, destino, num_ilhas, mst);
         std::cout << resultado << "\n";
     }
-    std::cerr << "INFO: Processamento de todas as consultas concluído.\n";
+
+    auto end_time = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsed = end_time - start_time;
+
+    // --- RELATÓRIO FINAL DE EXECUÇÃO (IMPRESSO NO FINAL) ---
+    // Usamos std::cerr para que essa saída seja separada da saída principal de resultados
+    std::cerr << "\n=========================================================\n";
+    std::cerr << "   RELATÓRIO FINAL DE EXECUÇÃO\n";
+    std::cerr << "   Trabalho 2: Problema do Caminhão\n";
+    std::cerr << "=========================================================\n";
+    std::cerr << "Status: Processamento concluído com sucesso.\n\n";
+    std::cerr << "Parâmetros de Entrada Processados:\n";
+    std::cerr << "  - Ilhas (I): " << num_ilhas << "\n";
+    std::cerr << "  - Pontes (P): " << num_pontes << "\n";
+    std::cerr << "  - Entregas (S): " << num_consultas << "\n\n";
+    std::cerr << "Metodologia:\n";
+    std::cerr << "  - O grafo foi construído e uma Árvore Geradora Máxima (MST)\n";
+    std::cerr << "    foi gerada para otimizar a resolução das consultas.\n\n";
+    std::cerr << "Resultado:\n";
+    std::cerr << "  - Todas as " << num_consultas << " entregas (consultas S) foram respondidas.\n";
+    std::cerr << "  - A saída principal contém o peso máximo para cada rota.\n\n";
+    std::cerr << "Desempenho:\n";
+    std::cerr << "  - Tempo total de execução: " << elapsed.count() << " segundos.\n";
+    std::cerr << "=========================================================\n";
 
     return 0;
 }
