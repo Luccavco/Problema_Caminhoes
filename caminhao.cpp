@@ -77,12 +77,13 @@ int main() {
         int resultado = bfs_gargalo(origem, destino, num_ilhas, mst);
         std::cout << resultado << "\n";
     }
-
+    
     auto end_time = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end_time - start_time;
-
+    
     // --- RELATÓRIO FINAL DE EXECUÇÃO (IMPRESSO NO FINAL) ---
     // Usamos std::cerr para que essa saída seja separada da saída principal de resultados
+    std::cerr << "^ Os Numeros a cima são os resultados das consultas ^";
     std::cerr << "\n=========================================================\n";
     std::cerr << "   RELATÓRIO FINAL DE EXECUÇÃO\n";
     std::cerr << "   Trabalho 2: Problema do Caminhão\n";
